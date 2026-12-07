@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#245b45">
+<meta name="description" content="Juego de sopa de letras en castellano con categorías, niveles y récords.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<title>Sopa de Letras</title>
+<style>
+:root{--bg:#f1f6f2;--panel:#fff;--ink:#17231d;--muted:#607067;--line:#d6e1d9;--accent:#245b45;--accent2:#d9f0e2;--tile:#edf3ef;--good:#bce6c8;--shadow:0 5px 18px #183d2410}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;transition:background .2s,color .2s}
+body.classic{--bg:#f5f2e9;--panel:#fffdf7;--ink:#25231f;--muted:#6d675d;--line:#d9d2c4;--accent:#39352e;--accent2:#e8e2d5;--tile:#f7f4ec;--good:#d8e3d2;--shadow:none}
+header{background:var(--accent);color:white;padding:17px 15px 20px;text-align:center}header h1{font-size:1.45rem;margin:0 0 3px}header p{font-size:.88rem;margin:0;opacity:.9}
+main{width:min(760px,100%);margin:auto;padding:13px 12px 30px}
+.toolbar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.pill{background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:8px 12px;font-size:.84rem;font-weight:650}
+select,button{font:inherit;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:11px;padding:10px 12px}
+button{cursor:pointer}button:active{transform:scale(.98)}button:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.primary{background:var(--accent);color:white;border-color:var(--accent);font-weight:700}
+.settings{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:12px}
+.settings select{width:100%;min-width:0}
+.label{display:block;color:var(--muted);font-size:.76rem;margin:0 0 4px 3px}
+.boardbox{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:8px;box-shadow:var(--shadow)}
+#board{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:3px;max-width:590px;margin:auto;touch-action:none;user-select:none}
+.cell{border:1px solid var(--line);border-radius:5px;background:var(--tile);aspect-ratio:1;padding:0;min-width:0;display:grid;place-items:center;font-size:clamp(10px,3.55vw,19px);font-weight:750}
+.classic .cell{border-radius:0;border-color:#aaa397;font-family:Georgia,serif;background:#fffdf7}
+.cell.selected{background:#a9d2f0;color:#123b60}.cell.found{background:var(--good);color:#205333}
+h2{font-size:1rem;margin:16px 2px 8px}
+.words{display:flex;flex-wrap:wrap;gap:7px}.word{font-size:.82rem;border:1px solid var(--line);background:var(--panel);padding:7px 10px;border-radius:9px}
+.classic .word{border-radius:2px}.word.done{text-decoration:line-through;color:var(--muted);background:var(--accent2)}
+.message{margin-top:12px;background:var(--accent2);padding:11px 12px;border-radius:11px;font-size:.88rem;min-height:43px}
+.actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-top:9px}.actions button{font-size:.82rem;padding:10px 5px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:9px;text-align:center}
+.stat b{display:block;font-size:1.08rem}.stat small{color:var(--muted);font-size:.7rem}
+#finish{display:none;margin-top:12px;background:var(--accent2);border-radius:14px;padding:15px;text-align:center}
+#finish strong{font-size:1.18rem}
+.panel{margin-top:12px;background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:12px}
+.panel summary{font-weight:700;cursor:pointer}.recordrow{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px solid var(--line);font-size:.86rem}
+.recordrow:last-child{border:0}
+footer{text-align:center;color:var(--muted);font-size:.74rem;margin:18px 0}
+@media(min-width:560px){main{padding-top:19px}.cell{font-size:20px}.settings{grid-template-columns:repeat(3,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<header><h1>🔎 Sopa de Letras</h1><p>Un pasatiempo en castellano</p></header>
+<main>
+ <div class="toolbar">
+  <div class="pill" id="progress">0 / 8 palabras</div>
+  <div class="pill">⏱ <span id="clock">00:00</span></div>
+  <button id="style" class="pill" type="button">🎨 Estilo moderno</button>
+ </div>
+ <div class="settings">
+  <div><label class="label" for="category">Categoría</label><select id="category">
+   <option value="aleatoria">Aleatoria</option><option value="frutas">Frutas y alimentos</option><option value="lugares">España y lugares</option><option value="animales">Animales</option><option value="naturaleza">Naturaleza</option><option value="deportes">Deportes</option><option value="cultura">Cultura y ocio</option><option value="casa">Casa y objetos</option>
+  </select></div>
+  <div><label class="label" for="level">Dificultad</label><select id="level"><option value="facil">Fácil</option><option value="medio" selected>Media</option><option value="dificil">Difícil</option></select></div>
+  <div style="display:flex;align-items:end"><button class="primary" id="new" style="width:100%">Nueva partida</button></div>
+ </div>
+ <div class="boardbox"><div id="board" aria-label="Tablero de letras"></div></div>
+ <h2>Palabras que tienes que encontrar</h2><div class="words" id="words"></div>
+ <div class="message" id="message" aria-live="polite">Selecciona la primera y la última letra de una palabra, o arrastra el dedo por el tablero.</div>
+ <div class="actions">
+  <button id="hint">💡 Pista</button><button id="solution">Ver solución</button><button id="reset">↻ Reiniciar</button>
+ </div>
+ <div class="stats">
+  <div class="stat"><b id="score">0</b><small>Puntos</small></div>
+  <div class="stat"><b id="best">0</b><small>Récord</small></div>
+  <div class="stat"><b id="found">0</b><small>Encontradas</small></div>
+ </div>
+ <div id="finish"><strong>¡Enhorabuena! 🎉</strong><p id="result"></p><button class="primary" id="again">Jugar otra vez</button></div>
+ <details class="panel"><summary>🏆 Mis récords</summary><div id="records" style="margin-top:8px"></div></details>
+ <footer>La partida y los récords se guardan en este dispositivo. Puedes jugar sin conexión.</footer>
+</main>
+<script src="app.js"></script>
+</body></html>

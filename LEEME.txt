@@ -1,0 +1,34 @@
+SOPA DE LETRAS PARA ANDROID — VERSIÓN PWA
+
+INCLUYE
+- Dos apariencias: moderna y clásica.
+- Categorías: aleatoria, frutas y alimentos, lugares, animales, naturaleza, deportes, cultura y ocio, casa y objetos.
+- Tres niveles de dificultad.
+- Puntuación, cronómetro, pistas y récords locales.
+- Instalación como aplicación desde Chrome.
+- Caché para jugar sin conexión después de la primera carga.
+
+IMPORTANTE
+Esta carpeta contiene una PWA, no un APK. No se instala tocando el ZIP.
+Para que Chrome permita instalarla, hay que publicarla en una dirección HTTPS.
+
+PUBLICACIÓN GRATUITA CON GITHUB PAGES
+1. En un ordenador, descomprime el ZIP.
+2. Entra en https://github.com y crea una cuenta si no tienes una.
+3. Crea un repositorio nuevo, por ejemplo: sopa-de-letras.
+4. Sube TODOS los archivos y carpetas que hay dentro de esta carpeta (index.html, app.js, sw.js, manifest.webmanifest e icons).
+   No subas solamente el ZIP ni la carpeta contenedora.
+5. En el repositorio, abre Settings > Pages.
+6. En "Build and deployment", selecciona "Deploy from a branch".
+7. Elige la rama "main" y la carpeta "/ (root)" y pulsa Save.
+8. Espera a que GitHub Pages publique el sitio. La dirección será parecida a:
+   https://TU-USUARIO.github.io/sopa-de-letras/
+9. Abre esa dirección en Chrome en tu Android.
+10. Pulsa el menú ⋮ y elige "Instalar aplicación" o "Añadir a pantalla de inicio".
+11. Confirma. Aparecerá el icono en el teléfono.
+
+USO SIN CONEXIÓN
+Abre la app una vez con Internet y espera a que cargue. Después podrás abrirla desde su icono sin conexión.
+Los récords se guardan en el almacenamiento local del navegador/dispositivo. Si borras los datos de Chrome o la app, pueden perderse.
+
+Si prefieres, puedes enviarme una captura de la pantalla de GitHub Pages y te indico el siguiente paso.
